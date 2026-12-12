@@ -38,6 +38,7 @@ export { firstNotNil } from './firstNotNil';
 export { forEachProp } from './forEachProp';
 export { getProp } from './getProp';
 export { getPropIgnoreCase } from './getPropIgnoreCase';
+export { getTypeof } from './getTypeof';
 export { hasProp } from './hasProp';
 export { isEmpty } from './isEmpty';
 export { isNil } from './isNil';

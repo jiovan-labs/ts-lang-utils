@@ -134,6 +134,21 @@ describe('ObjectUtils.test', () => {
         expect(ObjectUtils.getPropIgnoreCase({ foo: { bar: 'foobar' } }, 'FOO.BAR')).toBe('foobar');
     });
 
+    test('Testing getTypeof', () => {
+        expect(ObjectUtils.getTypeof(null)).toBe('null');
+        expect(ObjectUtils.getTypeof(undefined)).toBe('undefined');
+        expect(ObjectUtils.getTypeof([])).toBe('array');
+        expect(ObjectUtils.getTypeof([1, 2, 3])).toBe('array');
+        expect(ObjectUtils.getTypeof('foobar')).toBe('string');
+        expect(ObjectUtils.getTypeof(123)).toBe('number');
+        expect(ObjectUtils.getTypeof(true)).toBe('boolean');
+        expect(ObjectUtils.getTypeof(123n)).toBe('bigint');
+        expect(ObjectUtils.getTypeof(Symbol('foo'))).toBe('symbol');
+        expect(ObjectUtils.getTypeof(() => {})).toBe('function');
+        expect(ObjectUtils.getTypeof({ foo: 'bar' })).toBe('object');
+        expect(ObjectUtils.getTypeof(new Date())).toBe('object');
+    });
+
     test('Testing hasProp', () => {
         expect(ObjectUtils.hasProp({ foo: 'bar' }, 'foo')).toBeTruthy();
         expect(ObjectUtils.hasProp({ foo: 'bar' }, 'bar')).toBeFalsy();
