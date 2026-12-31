@@ -49,4 +49,18 @@ describe('UriUtils.test', () => {
         expect(UriUtils.isHttps(null)).toBe(false);
         expect(UriUtils.isHttps('')).toBe(false);
     });
+
+    test('Testing resolveUrl', () => {
+        expect(UriUtils.resolveUrl('https://github.com/jiovan-labs/wonder-admin-react')).toBe('https://github.com/jiovan-labs/wonder-admin-react');
+        expect(UriUtils.resolveUrl('HTTP://EXAMPLE.COM/Path?a=1')).toBe('http://example.com/Path?a=1');
+        expect(UriUtils.resolveUrl('javascript:alert(1)')).toBeUndefined();
+        expect(UriUtils.resolveUrl('data:text/html,hello')).toBeUndefined();
+        expect(UriUtils.resolveUrl('ftp://example.com')).toBeUndefined();
+        expect(UriUtils.resolveUrl('ftp://example.com', ['ftp:'])).toBe('ftp://example.com/');
+        expect(UriUtils.resolveUrl('/dashboard')).toBeUndefined();
+        expect(UriUtils.resolveUrl('not a url')).toBeUndefined();
+        expect(UriUtils.resolveUrl(undefined)).toBeUndefined();
+        expect(UriUtils.resolveUrl(null)).toBeUndefined();
+        expect(UriUtils.resolveUrl('')).toBeUndefined();
+    });
 });

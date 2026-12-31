@@ -25,3 +25,4 @@
 export { appendParam } from './appendParam';
 export { isHttp } from './isHttp';
 export { isHttps } from './isHttps';
+export { resolveUrl } from './resolveUrl';
